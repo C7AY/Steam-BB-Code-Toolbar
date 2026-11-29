@@ -29,6 +29,8 @@
 ![Image alt](https://raw.githubusercontent.com/C7AY/Steam-BB-Code-Toolbar/refs/heads/Branch/images/2.png)
 ---
 ![Image alt](https://raw.githubusercontent.com/C7AY/Steam-BB-Code-Toolbar/refs/heads/Branch/images/3.png)
+---
+![Image alt](https://raw.githubusercontent.com/C7AY/Steam-BB-Code-Toolbar/refs/heads/Branch/images/4.png)
 
 ---------
 
