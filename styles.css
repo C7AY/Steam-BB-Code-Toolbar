@@ -1,86 +1,589 @@
+.steam-bb-hidden {
+  display: none !important;
+}
+
+.steam-bb-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.steam-bb-wrapper--flex {
+  flex: 1 1 0%;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.steam-bb-wrapper > textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  resize: vertical !important;
+  float: none !important;
+}
+
+/* Панель инструментов */
 .steam-bb-toolbar {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 3px;
-  padding: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
   background: linear-gradient(to bottom, #2a475e 0%, #1b2838 100%);
   border: 1px solid #000;
   border-radius: 3px;
   margin-bottom: 6px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  overflow-x: auto;
-  overflow-y: hidden;
- // max-width: 100%;
+  box-sizing: border-box;
+  width: 100%;
 }
 
-.steam-bb-toolbar::-webkit-scrollbar {
-  height: 4px;
+.steam-bb-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
 }
 
-.steam-bb-toolbar::-webkit-scrollbar-track {
-  background: #1b2838;
+.steam-bb-group-actions {
+  margin-left: auto;
+  gap: 4px;
 }
 
-.steam-bb-toolbar::-webkit-scrollbar-thumb {
-  background: #67c1f5;
-  border-radius: 2px;
+.steam-bb-actions-left,
+.steam-bb-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.steam-bb-toolbar::-webkit-scrollbar-thumb:hover {
-  background: #78d1ff;
+.steam-bb-toolbar.is-wrapped {
+  gap: 6px;
+}
+
+.steam-bb-toolbar.is-wrapped .steam-bb-group-actions {
+  width: 100%;
+  margin-left: 0;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid rgba(103, 193, 245, 0.16);
+}
+
+.steam-bb-sep {
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: rgba(103, 193, 245, 0.25);
 }
 
 .bb-button {
-  min-width: 28px;
-  height: 28px;
-  padding: 3px 6px;
-  background: linear-gradient(to bottom, #67c1f5 5%, #417a9b 100%);
-  border: 1px solid #1b2838;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  background: linear-gradient(to bottom, #5498c5 5%, #376582 100%);
+  border: 1px solid #16222f;
   border-radius: 2px;
   color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.bb-button-icon {
+  width: 30px;
+  padding: 0;
+}
+
+.bb-btn-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.bb-btn-svg svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.bb-sym-strike {
+  text-decoration: line-through;
+}
+
+.bb-button-action {
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 500;
+  background: linear-gradient(to bottom, #3c5062 5%, #243545 100%);
+  border-color: #141f2a;
+  color: #dce9f5;
+}
+
+.bb-button-preview {
+  background: linear-gradient(to bottom, #3b6b8c 5%, #264860 100%);
+  border-color: #1b364a;
+  color: #ffffff;
+}
+
+.bb-button:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #67b9ea 5%, #467ea1 100%);
+  border-color: #67c1f5;
+  color: #fff;
+}
+
+.bb-button-action:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #4e687f 5%, #324a5e 100%);
+  border-color: #67c1f5;
+}
+
+.bb-button-preview:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #4b87b0 5%, #325e7d 100%);
+  border-color: #67c1f5;
+}
+
+.bb-button:active:not(:disabled),
+.bb-button.active {
+  background: linear-gradient(to bottom, #417a9b 5%, #67c1f5 100%);
+  border-color: #67c1f5;
+  color: #fff;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.bb-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Компактный режим внутри рамок Steam (обсуждения, профиль) */
+.steam-bb-wrapper--compact .steam-bb-toolbar {
+  padding: 5px 6px;
+  margin-bottom: 4px;
+  border: none;
+  border-bottom: 1px solid #2a475e;
+  border-radius: 2px 2px 0 0;
+  box-shadow: none;
+  background: rgba(27, 40, 56, 0.9);
+}
+
+.steam-bb-wrapper--compact .bb-button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  font-size: 13px;
+}
+
+.steam-bb-wrapper--compact .bb-button-icon {
+  width: 30px;
+  padding: 0;
+}
+
+.steam-bb-wrapper--compact .bb-button-action {
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.steam-bb-wrapper--compact > textarea {
+  padding: 4px 6px !important;
+}
+
+/* Нижняя строка со счётчиком и статусом черновика */
+.steam-bb-statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #8f98a0;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 2px;
+}
+
+.steam-bb-wrapper--compact .steam-bb-statusbar {
+  margin-top: 4px;
+  border-top: 1px solid rgba(103, 193, 245, 0.15);
+  border-radius: 0 0 2px 2px;
+}
+
+.steam-bb-counter.is-warn {
+  color: #f0ad4e;
+  font-weight: 600;
+}
+
+.steam-bb-counter.is-error {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+.steam-bb-draft-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7ea6c8;
+  margin-left: auto;
+}
+
+.steam-bb-restore-link {
+  background: #417a9b;
+  border: 1px solid #67c1f5;
+  border-radius: 2px;
+  color: #fff;
+  font-size: 11px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+
+.steam-bb-restore-link:hover {
+  background: #67c1f5;
+  color: #1b2838;
+}
+
+/* Выпадающее меню Load (поверх всех контейнеров через position: fixed) */
+.steam-bb-dropdown {
+  position: fixed;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #1b2838;
+  border: 1px solid #67c1f5;
+  border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+  z-index: 999999;
+  padding: 5px;
+  box-sizing: border-box;
+  font-family: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: #417a9b #101822;
+}
+
+.steam-bb-dropdown-empty {
+  padding: 10px;
+  font-size: 12px;
+  color: #8f98a0;
+  text-align: center;
+}
+
+.steam-bb-dropdown-divider {
+  padding: 5px 8px 3px;
+  margin-top: 4px;
+  border-top: 1px solid #2a475e;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #67c1f5;
+  letter-spacing: 0.4px;
+}
+
+.steam-bb-dropdown-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.steam-bb-dropdown-item {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: #c6d4df;
+}
+
+.steam-bb-dropdown-item:hover {
+  background: #2a475e;
+}
+
+.steam-bb-dropdown-title {
+  font-size: 11px;
   font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.steam-bb-dropdown-snippet {
+  font-size: 11px;
+  color: #8f98a0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.steam-bb-dropdown-del {
+  flex: 0 0 auto;
+  width: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  color: #8f98a0;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.steam-bb-dropdown-del .bb-btn-svg,
+.steam-bb-dropdown-del .bb-btn-svg svg {
+  width: 14px;
+  height: 14px;
+}
+
+.steam-bb-dropdown-del:hover {
+  background: rgba(217, 83, 79, 0.25);
+  color: #ff6b6b;
+}
+
+.steam-bb-dropdown-footer {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #2a475e;
+}
+
+.steam-bb-clear-all {
+  width: 100%;
+  padding: 5px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  color: #8f98a0;
   font-size: 11px;
   cursor: pointer;
-  transition: all 0.15s;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  flex-shrink: 0;
-  white-space: nowrap;
+  text-align: center;
 }
 
-.bb-button:hover {
-  background: linear-gradient(to bottom, #78d1ff 5%, #5290b5 100%);
-  border-color: #67c1f5;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+.steam-bb-clear-all:hover {
+  background: rgba(217, 83, 79, 0.2);
+  color: #ff8080;
 }
 
-.bb-button:active {
-  background: linear-gradient(to bottom, #417a9b 5%, #67c1f5 100%);
-  transform: translateY(0);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+/* Встроенное подтверждение удаления (без системных pop-up) */
+.steam-bb-confirm-box {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: rgba(169, 68, 66, 0.2);
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  border-radius: 2px;
 }
 
-/* Эмодзи кнопки с немного увеличенным размером */
-.bb-button:nth-child(8),
-.bb-button:nth-child(9),
-.bb-button:nth-child(10),
-.bb-button:nth-child(11),
-.bb-button:nth-child(12),
-.bb-button:nth-child(13),
-.bb-button:nth-child(14),
-.bb-button:nth-child(15) {
+.steam-bb-confirm-text {
+  font-size: 11px;
+  color: #ffd4d4;
+  font-weight: 500;
+}
+
+.steam-bb-confirm-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.steam-bb-confirm-yes,
+.steam-bb-confirm-no {
+  border-radius: 2px;
+  font-size: 11px;
+  padding: 2px 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.steam-bb-confirm-yes {
+  background: #a94442;
+  border-color: #d9534f;
+  color: #fff;
+  font-weight: 600;
+}
+
+.steam-bb-confirm-yes:hover {
+  background: #c9302c;
+}
+
+.steam-bb-confirm-no {
+  background: #2a3f52;
+  border-color: #415d75;
+  color: #dce9f5;
+}
+
+.steam-bb-confirm-no:hover {
+  background: #3c566e;
+}
+
+/* Блок предпросмотра (стили как в справке Steam) */
+.steam-bb-preview {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: #1b2838;
+  border: 1px solid #417a9b;
+  border-radius: 3px;
+  color: #acb2b8;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  overflow-x: auto;
+}
+
+.steam-bb-preview-empty {
+  color: #67707b;
+  font-style: italic;
+}
+
+.steam-bb-preview .steam-bb-h1 {
+  font-size: 20px;
+  font-weight: 500;
+  color: #5aa9d6;
+  margin: 8px 0 4px;
+  line-height: 1.3;
+}
+
+.steam-bb-preview .steam-bb-h2 {
+  font-size: 17px;
+  font-weight: 500;
+  color: #5aa9d6;
+  margin: 6px 0 4px;
+  line-height: 1.3;
+}
+
+.steam-bb-preview .steam-bb-h3 {
   font-size: 14px;
-  line-height: 1;
+  font-weight: 500;
+  color: #5aa9d6;
+  margin: 5px 0 3px;
+  line-height: 1.3;
 }
 
-/* Контейнер для обертки textarea */
-.steam-bb-container {
-  position: relative;
-  display: block;
+.steam-bb-preview .steam-bb-strike {
+  text-decoration: line-through;
+}
+
+.steam-bb-preview .steam-bb-link {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.steam-bb-preview .steam-bb-link:hover {
+  color: #67c1f5;
+}
+
+.steam-bb-preview .steam-bb-hr {
+  border: none;
+  border-top: 1px solid #3c5468;
+  margin: 8px 0;
+}
+
+.steam-bb-preview .steam-bb-ul,
+.steam-bb-preview .steam-bb-ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.steam-bb-preview .steam-bb-quote {
+  margin: 6px 0;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid #484848;
+  border-radius: 3px;
+  color: #c6d4df;
+  font-size: 13px;
+}
+
+.steam-bb-preview .steam-bb-quote-author {
+  font-size: 12px;
+  font-style: italic;
+  color: #8f98a0;
+  margin-bottom: 4px;
+}
+
+.steam-bb-preview .steam-bb-code {
+  margin: 6px 0;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid #484848;
+  border-radius: 3px;
+  color: #d4e4f7;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.steam-bb-preview .steam-bb-spoiler {
+  display: inline-block;
+  background: #000000;
+  color: #000000;
+  padding: 0 6px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.steam-bb-preview .steam-bb-spoiler > span {
+  visibility: hidden;
+}
+
+.steam-bb-preview .steam-bb-spoiler:hover > span,
+.steam-bb-preview .steam-bb-spoiler.revealed > span {
+  visibility: visible;
+  color: #ffffff;
+}
+
+.steam-bb-preview .steam-bb-table {
+  display: table;
+  margin: 6px 0;
+  border-collapse: collapse;
+}
+
+.steam-bb-preview .steam-bb-table.equalcells {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.steam-bb-preview .steam-bb-table-tr {
+  display: table-row;
+}
+
+.steam-bb-preview .steam-bb-table-th,
+.steam-bb-preview .steam-bb-table-td {
+  display: table-cell;
+  padding: 5px 10px;
+  border: 1px solid #4d4d4d;
+  vertical-align: top;
+}
+
+.steam-bb-preview .steam-bb-table-th {
+  font-weight: bold;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.steam-bb-preview .steam-bb-table.noborder .steam-bb-table-th,
+.steam-bb-preview .steam-bb-table.noborder .steam-bb-table-td {
+  border: none;
 }
